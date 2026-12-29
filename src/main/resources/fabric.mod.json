@@ -1,0 +1,45 @@
+{
+	"schemaVersion": 1,
+	"id": "intriguing-adjustments",
+	"version": "${version}",
+	"name": "Intriguing Adjustments",
+	"description": "Did you ever want to make an enderman angry from a lightyear away? Do you want some niche small change exactly the way you want it to be? This is the mod! The adjustments are... intriguing.",
+	"authors": [
+		"maxwag9"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/intriguing-adjustments/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"maxwag9.intriguing_adjustments.IntriguingAdjustments"
+		],
+		"client": [
+			"maxwag9.intriguing_adjustments.client.IntriguingAdjustmentsClient"
+		],
+        "modmenu": [
+          "maxwag9.intriguing_adjustments.client.config.ModMenuIntegration"
+        ]
+	},
+	"mixins": [
+		"intriguing-adjustments.mixins.json",
+		{
+			"config": "intriguing-adjustments.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+        "yet_another_config_lib_v3": ">=3.9.7"
+	},
+    "suggests": {
+      "modmenu": "*"
+    }
+}

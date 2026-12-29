@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "maxwag9.intriguing_adjustments.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+      "EndermanLookForPlayerGoalMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
