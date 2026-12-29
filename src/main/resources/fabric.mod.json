@@ -1,9 +1,9 @@
 {
 	"schemaVersion": 1,
-	"id": "intriguing-adjustments",
+	"id": "intriguing_adjustments",
 	"version": "${version}",
 	"name": "Intriguing Adjustments",
-	"description": "Did you ever want to make an enderman angry from a lightyear away? Do you want some niche small change exactly the way you want it to be? This is the mod! The adjustments are... intriguing.",
+	"description": "Did you ever want to make an enderman angry from a light-year away? Do you want some niche small change exactly the way you want it to be? This is the mod! The adjustments are... intriguing.",
 	"authors": [
 		"maxwag9"
 	],
@@ -12,7 +12,7 @@
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "MIT",
-	"icon": "assets/intriguing-adjustments/icon.png",
+	"icon": "assets/intriguing_adjustments/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
@@ -26,9 +26,9 @@
         ]
 	},
 	"mixins": [
-		"intriguing-adjustments.mixins.json",
+		"intriguing_adjustments.mixins.json",
 		{
-			"config": "intriguing-adjustments.client.mixins.json",
+			"config": "intriguing_adjustments.client.mixins.json",
 			"environment": "client"
 		}
 	],

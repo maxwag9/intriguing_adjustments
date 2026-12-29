@@ -5,6 +5,7 @@ import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
+import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import maxwag9.intriguing_adjustments.config.IntriguingAdjustmentsConfig;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -21,7 +22,6 @@ public final class IntriguingAdjustmentsConfigScreen {
                 .category(
                         ConfigCategory.createBuilder()
                                 .name(Component.literal("Enderman"))
-
                                 .option(
                                         Option.<Integer>createBuilder()
                                                 .name(Component.literal(
@@ -53,7 +53,6 @@ public final class IntriguingAdjustmentsConfigScreen {
                                                 )
                                                 .build()
                                 )
-
                                 .option(
                                         Option.<Integer>createBuilder()
                                                 .name(Component.literal(
@@ -87,7 +86,29 @@ public final class IntriguingAdjustmentsConfigScreen {
                                                 )
                                                 .build()
                                 )
-
+                                .build()
+                )
+                .category(
+                        ConfigCategory.createBuilder()
+                                .name(Component.literal("Inventory"))
+                                .option(
+                                        Option.<Boolean>createBuilder()
+                                                .name(Component.literal("Require Click to Focus Search"))
+                                                .description(
+                                                        OptionDescription.of(
+                                                                Component.literal(
+                                                                        "Search fields in recipe books and creative inventory require a mouse click before they accept keyboard input."
+                                                                )
+                                                        )
+                                                )
+                                                .binding(
+                                                        IntriguingAdjustmentsConfig.DEFAULT_SEARCH_CLICK_TO_FOCUS_REQUIRED,
+                                                        IntriguingAdjustmentsConfig::isSearchClickToFocusRequired,
+                                                        IntriguingAdjustmentsConfig::setSearchClickToFocusRequired
+                                                )
+                                                .controller(TickBoxControllerBuilder::create)
+                                                .build()
+                                )
                                 .build()
                 )
                 .save(IntriguingAdjustmentsConfig::save)

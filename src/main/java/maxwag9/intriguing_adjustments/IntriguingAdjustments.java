@@ -1,5 +1,6 @@
 package maxwag9.intriguing_adjustments;
 
+import maxwag9.intriguing_adjustments.block.ModBlocks;
 import maxwag9.intriguing_adjustments.config.IntriguingAdjustmentsConfig;
 import net.fabricmc.api.ModInitializer;
 
@@ -24,6 +25,7 @@ public class IntriguingAdjustments implements ModInitializer {
 
 		LOGGER.info("Hello, loading Intriguing Assjustments by maxwag9!");
         IntriguingAdjustmentsConfig.load();
+        ModBlocks.initialize();
 	}
 
 	public static Identifier id(String path) {

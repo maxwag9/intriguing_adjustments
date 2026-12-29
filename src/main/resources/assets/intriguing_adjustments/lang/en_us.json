@@ -1,0 +1,5 @@
+{
+  "block.intriguing_adjustments.player_pressure_plate": "Player-Only Pressure Plate",
+  "config.intriguing_adjustments.close_inventory_from_search": "Close Inventory From Search",
+  "config.intriguing_adjustments.close_inventory_from_search.description": "Pressing the inventory key while a recipe book or creative search field is focused closes the inventory instead of typing the key."
+}

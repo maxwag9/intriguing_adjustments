@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "H",
+    "R",
+    "G"
+  ],
+  "key": {
+    "H": "minecraft:heavy_weighted_pressure_plate",
+    "R": "minecraft:redstone",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "intriguing_adjustments:player_pressure_plate",
+    "count": 1
+  }
+}

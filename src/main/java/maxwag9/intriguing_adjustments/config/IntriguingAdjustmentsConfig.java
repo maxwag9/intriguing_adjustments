@@ -17,6 +17,7 @@ import java.nio.file.Path;
 public final class IntriguingAdjustmentsConfig {
     public static final int DEFAULT_ENDERMAN_GAZE_RANGE = 0;
     public static final int DEFAULT_ENDERMAN_ACTIVATION_TICKS = 5;
+    public static final boolean DEFAULT_CLOSE_INVENTORY_FROM_SEARCH = true;
 
     private static final int MAX_GAZE_RANGE = 2048;
     private static final int MAX_ACTIVATION_TICKS = 200;
@@ -39,6 +40,11 @@ public final class IntriguingAdjustmentsConfig {
 
     private static volatile int endermanActivationTicks =
             DEFAULT_ENDERMAN_ACTIVATION_TICKS;
+
+    public static final boolean DEFAULT_SEARCH_CLICK_TO_FOCUS_REQUIRED = true;
+
+    private static volatile boolean searchClickToFocusRequired =
+            DEFAULT_SEARCH_CLICK_TO_FOCUS_REQUIRED;
 
     private IntriguingAdjustmentsConfig() {
     }
@@ -67,6 +73,12 @@ public final class IntriguingAdjustmentsConfig {
                         0,
                         MAX_ACTIVATION_TICKS
                 );
+
+                if (settings.searchClickToFocusRequired != null) {
+                    searchClickToFocusRequired = settings.searchClickToFocusRequired;
+                } else if (settings.closeInventoryFromSearchEnabled != null) {
+                    searchClickToFocusRequired = settings.closeInventoryFromSearchEnabled;
+                }
             }
         } catch (IOException | JsonParseException exception) {
             LOGGER.error(
@@ -83,6 +95,7 @@ public final class IntriguingAdjustmentsConfig {
             Settings settings = new Settings();
             settings.endermanGazeRange = endermanGazeRange;
             settings.endermanActivationTicks = endermanActivationTicks;
+            settings.searchClickToFocusRequired = searchClickToFocusRequired;
 
             try (Writer writer = Files.newBufferedWriter(
                     CONFIG_PATH,
@@ -97,7 +110,13 @@ public final class IntriguingAdjustmentsConfig {
             );
         }
     }
+    public static boolean isSearchClickToFocusRequired() {
+        return searchClickToFocusRequired;
+    }
 
+    public static void setSearchClickToFocusRequired(boolean value) {
+        searchClickToFocusRequired = value;
+    }
     public static int getEndermanGazeRange() {
         return endermanGazeRange;
     }
@@ -119,7 +138,7 @@ public final class IntriguingAdjustmentsConfig {
     }
 
     private static int clamp(int value, int min, int max) {
-        return Math.max(min, Math.min(max, value));
+        return Math.clamp(value, min, max);
     }
 
     private static final class Settings {
@@ -128,5 +147,8 @@ public final class IntriguingAdjustmentsConfig {
 
         private int endermanActivationTicks =
                 DEFAULT_ENDERMAN_ACTIVATION_TICKS;
+
+        private Boolean searchClickToFocusRequired;
+        private Boolean closeInventoryFromSearchEnabled;
     }
 }

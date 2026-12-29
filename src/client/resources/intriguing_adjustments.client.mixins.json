@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "maxwag9.intriguing_adjustments.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "CreativeModeInventoryScreenAccessor",
+    "CreativeModeInventoryScreenMixin",
+    "EditBoxMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
